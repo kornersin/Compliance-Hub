@@ -1,27 +1,714 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/min.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Carlos Hernández| Product [UX/UI] Designer</title>
-    <meta property="og:title" content="Protafolio - Carlos" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://carlos-design.netlify.app/" />
-    <meta property="og:image" content="https://carlos-design.netlify.app/assets/perfil.jpg" />
-    <meta property="og:description" content="" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Repositorio Documental (Legal)</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --blue: #0a76f0;
+        --ink: #111418;
+        --mute: #6b7280;
+        --line: #dfe3e8;
+        --bg: #f4f5f7;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        font:
+          14px/1.5 Inter,
+          system-ui,
+          sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        padding: 32px clamp(16px, 4vw, 48px);
+      }
+      main {
+        max-width: 1240px;
+        margin: auto;
+      }
+      h1 {
+        font-size: clamp(28px, 4vw, 38px);
+        letter-spacing: -0.02em;
+      }
+      .row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+      }
+      button,
+      .btn {
+        font:
+          600 13px Inter,
+          system-ui,
+          sans-serif;
+        border: 1px solid var(--blue);
+        background: #fff;
+        color: var(--blue);
+        border-radius: 8px;
+        padding: 8px 16px;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      button.pri {
+        background: var(--blue);
+        color: #fff;
+      }
+      button:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      :focus-visible {
+        outline: 3px solid #9cc8ff;
+        outline-offset: 2px;
+      }
+      #roles {
+        display: flex;
+      }
+      #roles button {
+        border-radius: 0;
+        padding: 6px 26px;
+      }
+      #roles button:first-child {
+        border-radius: 20px 0 0 20px;
+      }
+      #roles button:last-child {
+        border-radius: 0 20px 20px 0;
+      }
+      [aria-pressed="true"] {
+        background: var(--blue) !important;
+        color: #fff !important;
+      }
+      .note {
+        background: #fff8e1;
+        border: 1px solid #f1dc9a;
+        border-radius: 8px;
+        padding: 8px 12px;
+        margin: 16px 0;
+        font-size: 13px;
+      }
+      #filters {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      #filters button {
+        border: 0;
+        background: #e5e7eb;
+        color: #374151;
+        border-radius: 20px;
+      }
+      input,
+      textarea {
+        font: inherit;
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 9px 12px;
+      }
+      #q {
+        max-width: 380px;
+      }
+      #grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 18px;
+        margin: 18px 0;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        box-shadow: 0 3px 8px #0000000d;
+        transition: 0.2s;
+      }
+      .card.hi {
+        background: #e6f1ff;
+        border-color: var(--blue);
+      }
+      .card h2 {
+        font-size: 14px;
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #10b866;
+        flex: none;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2px 8px;
+      }
+      dt {
+        color: var(--mute);
+        font-size: 12px;
+      }
+      .chip {
+        background: #d9fbe8;
+        color: #06683a;
+        border-radius: 20px;
+        padding: 1px 14px;
+        font-size: 12px;
+      }
+      .url {
+        font-size: 12px;
+        overflow-wrap: anywhere;
+      }
+      .st {
+        font-size: 12px;
+        color: #06683a;
+        font-weight: 600;
+        min-height: 18px;
+      }
+      .card button {
+        margin-top: auto;
+      }
+      dialog {
+        margin: 0 0 0 auto;
+        height: 100%;
+        max-height: 100%;
+        width: min(520px, 100%);
+        border: 0;
+        border-radius: 16px 0 0 16px;
+        padding: 24px;
+        color: var(--ink);
+      }
+      dialog[open] {
+        animation: in 0.25s;
+      }
+      @keyframes in {
+        from {
+          transform: translateX(40px);
+          opacity: 0;
+        }
+      }
+      dialog::backdrop {
+        background: #0006;
+      }
+      dialog > * + *,
+      #body > * + * {
+        margin-top: 14px;
+      }
+      .view {
+        background: #4b4f55;
+        padding: 14px;
+        border-radius: 8px;
+        max-height: 340px;
+        overflow: auto;
+      }
+      .page {
+        background: #fff;
+        padding: 24px;
+        max-width: 340px;
+        margin: 0 auto 10px;
+        font-size: 11px;
+        min-height: 280px;
+      }
+      .page p {
+        margin-top: 10px;
+      }
+      .pager {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        color: #fff;
+      }
+      pre {
+        background: #1e1f22;
+        color: #cfe3ff;
+        padding: 14px;
+        border-radius: 8px;
+        max-height: 300px;
+        overflow: auto;
+        font:
+          11px/1.6 ui-monospace,
+          monospace;
+      }
+      .ver {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 8px 12px;
+        font-size: 12px;
+      }
+      .actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .drop {
+        display: block;
+        border: 2px dashed var(--blue);
+        background: #eaf3ff;
+        border-radius: 12px;
+        padding: 40px 16px;
+        text-align: center;
+        cursor: pointer;
+      }
+      .drop input {
+        border: 0;
+        margin-top: 12px;
+      }
+      .drop.over {
+        background: #c6defc;
+      }
+      #toast {
+        position: fixed;
+        inset: auto auto 20px 20px;
+        background: var(--ink);
+        color: #fff;
+        border: 0;
+        border-radius: 10px;
+        padding: 12px 16px;
+        max-width: min(380px, 90vw);
+      }
+      .empty {
+        grid-column: 1/-1;
+        text-align: center;
+        padding: 48px;
+      }
+      footer {
+        color: var(--mute);
+        font-size: 12px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <main>
+      <div class="row">
+        <h1>Repositorio Documental</h1>
+        <nav id="roles" aria-label="Simulador de perspectiva"></nav>
+      </div>
+      <p class="note">
+        Demo de portafolio con datos ficticios. Las cargas, descargas y cambios
+        son simulados: al recargar, todo vuelve al estado inicial.
+      </p>
+      <div class="row">
+        <div id="filters"></div>
+        <input
+          id="q"
+          type="search"
+          placeholder="Buscar por título, entidad, producto o URL"
+          aria-label="Buscar"
+        />
+      </div>
+      <p
+        id="count"
+        role="status"
+        style="margin-top: 14px; color: var(--mute)"
+      ></p>
+      <div id="grid"></div>
+      <footer>
+        Fuera de las áreas de Legal, UX y Dev, el acceso se limita a la consulta
+        de documentos vigentes.
+      </footer>
+    </main>
+    <dialog id="dlg" aria-labelledby="dt"></dialog>
+    <div id="toast" popover="manual" role="status"></div>
+    <script>
+      const $ = (s) => document.querySelector(s);
+      const esc = (s) =>
+        String(s).replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+        );
+      const TYPES = {
+        tc: ["Términos y condiciones", "terms"],
+        ap: ["Aviso de privacidad", "aviso"],
+        ct: ["Contrato", "contrato"],
+      };
+      const PEOPLE = ["Ana Colín", "Augusto Arias", "Roxana González"];
+      const NOTES = [
+        "Página 10, segundo párrafo: cambian los puntos y se agrega una regla de uso del producto.",
+        "Se actualiza la tabla de comisiones en la cláusula 4.",
+        "Se ajusta el plazo de aclaraciones en la cláusula 6.",
+        "Se precisan las finalidades del tratamiento de datos.",
+      ];
+      const docs = [];
+      for (const type in TYPES)
+        for (const product of ["TDC", "TDD"])
+          for (const country of ["México", "USA"])
+            for (let e of country == "USA"
+              ? ["Financiera", "Banco regulado", "Entidad regulada"]
+              : ["SOFIPO", "SOFOM", "IFPE"]) {
+              if (e == "SOFOM" && product == "TDD") e = "Banco regulado";
+              const i = docs.length;
+              const versions = [0, 1, 2].map((n) => ({
+                who: PEOPLE[(i + n) % 3],
+                date: `${10 + (i % 18)}-${["Dic", "Sep", "Ago"][n]}-${n < 2 ? 2026 : 2025}`,
+                note: NOTES[(i + n) % 4],
+              }));
+              docs.push({
+                id: i,
+                type,
+                product,
+                country,
+                entity: e,
+                pages: 8 + (i % 7),
+                stage: "ok",
+                versions,
+                url: `/legal/${country == "USA" ? "us" : "mx"}/${e.toLowerCase().replace(/ /g, "-")}-${product.toLowerCase()}-${TYPES[type][1]}`,
+              });
+            }
+      docs.sort((a, b) => ((a.id * 7) % 36) - ((b.id * 7) % 36));
+      docs[0].stage = "ux";
+      docs[2].stage = "dev";
+
+      let role = "legal",
+        filter = "all",
+        cur,
+        page = 1,
+        opener;
+      const title = (d) => TYPES[d.type][0];
+      const prod = (d) =>
+        d.product == "TDC" ? "Tarjeta de crédito" : "Tarjeta de débito";
+      /* Dev solo recibe la versión nueva cuando UX la traspasa */
+      const ver = (d) => d.versions[role == "dev" && d.stage == "ux" ? 1 : 0];
+      const CL = [
+        "Objeto",
+        "Definiciones",
+        "Contratación",
+        "Comisiones",
+        "Uso de la tarjeta",
+        "Aclaraciones",
+        "Protección de datos",
+        "Responsabilidades",
+        "Bloqueo y cancelación",
+        "Modificaciones",
+        "Atención a usuarios",
+        "Jurisdicción",
+        "Notificaciones",
+        "Vigencia",
+      ];
+      const clause = (d, n) =>
+        `${d.entity} establece las condiciones de ${CL[n].toLowerCase()} aplicables a la ${prod(d).toLowerCase()} en ${d.country}. El usuario acepta esta cláusula al contratar o utilizar el producto. Texto ficticio para demostración.`;
+      const sheet = (d, n) =>
+        `<article class="page"><h3>${title(d)}</h3><p><b>${n + 1}. ${CL[n]}</b></p><p>${clause(d, n)}</p><p>${clause(d, n)}</p></article>`;
+      const code = (d) =>
+        `<!doctype html>\n<html lang="es">\n<head>\n  <meta charset="utf-8">\n  <title>${title(d)} | ${d.entity}</title>\n</head>\n<body>\n  <main data-url="${d.url}">\n    <h1>${title(d)}</h1>\n` +
+        CL.slice(0, d.pages)
+          .map(
+            (c, n) =>
+              `    <section id="clausula-${n + 1}">\n      <h2>${n + 1}. ${c}</h2>\n      <p>${clause(d, n)}</p>\n    </section>\n`,
+          )
+          .join("") +
+        "  </main>\n</body>\n</html>";
+
+      function toast(msg) {
+        const t = $("#toast");
+        t.textContent = msg;
+        if (t.matches(":popover-open")) t.hidePopover();
+        t.showPopover();
+        clearTimeout(t.timer);
+        t.timer = setTimeout(() => t.hidePopover(), 4500);
+      }
+
+      function render() {
+        $("#roles").innerHTML = ["legal", "ux", "dev"]
+          .map(
+            (r) =>
+              `<button data-role="${r}" aria-pressed="${r == role}">${{ legal: "Legal", ux: "UX", dev: "Dev" }[r]}</button>`,
+          )
+          .join("");
+        $("#filters").innerHTML = Object.entries({
+          all: "Todas",
+          tc: "T & C",
+          ap: "Aviso de Privacidad",
+          ct: "Contratos",
+        })
+          .map(
+            ([k, v]) =>
+              `<button data-filter="${k}" aria-pressed="${k == filter}">${v}</button>`,
+          )
+          .join("");
+        const norm = (s) =>
+          s
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase();
+        const q = norm($("#q").value.trim());
+        const list = docs.filter(
+          (d) =>
+            (filter == "all" || d.type == filter) &&
+            norm(
+              [title(d), d.country, d.entity, d.product, prod(d), d.url].join(
+                " ",
+              ),
+            ).includes(q),
+        );
+        $("#count").textContent = `${list.length} de ${docs.length} documentos`;
+        $("#grid").innerHTML =
+          list
+            .map((d) => {
+              const st =
+                role == "legal"
+                  ? { ux: "Enviado a UX", dev: "Traspasado a Dev" }[d.stage]
+                  : role == "ux"
+                    ? d.stage == "ux"
+                      ? "Actualización pendiente"
+                      : ""
+                    : d.stage == "dev"
+                      ? "Actualización lista para Dev"
+                      : "";
+              return `<article class="card ${role == "ux" && d.stage == "ux" ? "hi" : ""}"><div class="row"><h2>${title(d)}</h2>${st ? '<span class="dot" aria-hidden="true"></span>' : ""}</div>
+  <dl><dt>País</dt><dt>Entidad</dt><dd><span class="chip">${d.country}</span></dd><dd>${d.entity}</dd></dl>
+  <p>${prod(d)} (${d.product})</p><p class="url">${d.url}</p><p class="st">${st || ""}</p><button data-open="${d.id}">Ver detalle</button></article>`;
+            })
+            .join("") ||
+          '<div class="empty"><h2>No hay documentos con esos criterios</h2><p>Prueba otra búsqueda o quita los filtros.</p><button data-act="clear">Limpiar filtros</button></div>';
+      }
+
+      const shell = (d, html) => {
+        $("#dlg").innerHTML =
+          `<div class="row"><h2 id="dt">${title(d)}</h2><button data-act="close" aria-label="Cerrar">✕</button></div><div class="row"><span class="chip">${d.country}</span><span>${d.entity}</span><span>${prod(d)}</span></div><div id="body">${html}</div>`;
+      };
+      const meta = (d) =>
+        `<p class="url"><b>URL en productivo:</b> ${d.url}</p><p><b>Responsable:</b> ${ver(d).who}</p><p><b>Tipo de cambio:</b> ${esc(ver(d).note)}</p>`;
+      const viewer = (d) =>
+        `<div class="view">${sheet(d, page - 1)}</div><div class="view pager"><button data-act="prev" ${page == 1 ? "disabled" : ""} aria-label="Página anterior">‹</button><span>${page} of ${d.pages}</span><button data-act="next" ${page == d.pages ? "disabled" : ""} aria-label="Página siguiente">›</button></div>`;
+      const pdfLink = (v) =>
+        v.file
+          ? `<p><a href="${v.file}" target="_blank">Abrir el PDF cargado (${esc(v.name)})</a></p>`
+          : "";
+
+      function detail() {
+        const d = cur;
+        if (role == "legal")
+          shell(
+            d,
+            viewer(d) +
+              `<p class="url">${d.url}</p><h3>Historial de versiones</h3>` +
+              d.versions
+                .map(
+                  (v, i) =>
+                    `<div class="ver"><span>Responsable<br><b>${v.who}</b></span><span>Actualizado<br><b>${v.date}</b></span><button data-act="see" data-i="${i}">Ver documento</button></div>`,
+                )
+                .join("") +
+              '<div class="actions"><button class="pri" data-act="form">Subir nuevo documento</button></div>',
+          );
+        else if (role == "ux")
+          shell(
+            d,
+            viewer(d) +
+              pdfLink(ver(d)) +
+              meta(d) +
+              '<div class="actions"><button class="pri" data-act="pdf">Descargar</button></div>',
+          );
+        else
+          shell(
+            d,
+            (d.stage == "ux"
+              ? '<p class="note">Hay una actualización en UX. Se muestra la versión vigente anterior.</p>'
+              : "") +
+              `<pre tabindex="0">${esc(code(d))}</pre>` +
+              meta(d) +
+              '<div class="actions"><button data-act="copy">Copiar código</button><button data-act="ref">Ver referencia</button><button class="pri" data-act="html">Descargar HTML</button></div>',
+          );
+      }
+      function readOnly(v) {
+        shell(
+          cur,
+          `<p><b>Solo lectura.</b> Versión del ${v.date}</p>${pdfLink(v)}<div class="view">${CL.slice(
+            0,
+            cur.pages,
+          )
+            .map((_, n) => sheet(cur, n))
+            .join(
+              "",
+            )}</div><p>${esc(v.note)}</p><div class="actions"><button data-act="back">Volver al detalle</button></div>`,
+        );
+      }
+      function form() {
+        shell(
+          cur,
+          `<form id="up"><label class="drop">Arrastra el PDF aquí o selecciónalo<input type="file" accept=".pdf" required></label><p><b>Responsable:</b> Ana Colín</p><label><b>Tipo de cambio / Resumen de cambios para UX</b><textarea rows="4" required placeholder="Ej. Página 10, segundo párrafo: se agrega una regla de uso"></textarea></label><div class="actions"><button type="button" data-act="back">Cancelar</button><button class="pri">Guardar</button></div></form>`,
+        );
+      }
+      function save(name, data) {
+        const a = document.createElement("a");
+        a.href = data;
+        a.download = name;
+        a.click();
+      }
+      /* PDF mínimo de ejemplo para documentos sin archivo cargado */
+      function samplePDF(d) {
+        const t = [
+          title(d),
+          d.entity + " - " + d.country,
+          "Documento ficticio de demostracion",
+        ].map((s) => s.normalize("NFD").replace(/[^\x20-\x7e]/g, ""));
+        const s =
+          "BT /F1 14 Tf 60 740 Td " +
+          t.map((x) => `(${x}) Tj 0 -22 Td`).join(" ") +
+          " ET";
+        const o = [
+          "<</Type/Catalog/Pages 2 0 R>>",
+          "<</Type/Pages/Kids[3 0 R]/Count 1>>",
+          "<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<</Font<</F1 4 0 R>>>>/Contents 5 0 R>>",
+          "<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>",
+          `<</Length ${s.length}>>stream\n${s}\nendstream`,
+        ];
+        let p = "%PDF-1.4\n";
+        const at = o.map((b, i) => {
+          const n = p.length;
+          p += `${i + 1} 0 obj${b}endobj\n`;
+          return n;
+        });
+        const x = p.length;
+        p +=
+          "xref\n0 6\n0000000000 65535 f \n" +
+          at.map((n) => String(n).padStart(10, "0") + " 00000 n \n").join("") +
+          `trailer<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`;
+        return URL.createObjectURL(new Blob([p], { type: "application/pdf" }));
+      }
+
+      /* Cada acción declara qué rol puede ejecutarla */
+      const ALLOW = {
+        see: "legal",
+        form: "legal",
+        pdf: "ux",
+        copy: "dev",
+        ref: "dev",
+        html: "dev",
+      };
+      const ACT = {
+        close: () => $("#dlg").close(),
+        clear: () => {
+          filter = "all";
+          $("#q").value = "";
+          render();
+        },
+        prev: () => {
+          page--;
+          detail();
+        },
+        next: () => {
+          page++;
+          detail();
+        },
+        back: () => detail(),
+        see: (b) => readOnly(cur.versions[b.dataset.i]),
+        form,
+        ref: () => readOnly(ver(cur)),
+        pdf: () => {
+          save(
+            ver(cur).name || cur.url.split("/").pop() + ".pdf",
+            ver(cur).file || samplePDF(cur),
+          );
+          if (cur.stage == "ux") {
+            cur.stage = "dev";
+            render();
+            toast(
+              "Documento descargado. Traspaso a Dev registrado (simulado).",
+            );
+          } else toast("Documento descargado.");
+        },
+        html: () => {
+          save(
+            cur.url.split("/").pop() + ".html",
+            URL.createObjectURL(new Blob([code(cur)], { type: "text/html" })),
+          );
+          toast("HTML descargado.");
+        },
+        copy: () =>
+          navigator.clipboard.writeText(code(cur)).then(
+            () => toast("Código HTML copiado."),
+            () =>
+              toast(
+                "No se pudo copiar. Selecciona el código y cópialo manualmente.",
+              ),
+          ),
+      };
+      document.addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        const s = b.dataset;
+        if (s.role) {
+          role = s.role;
+          render();
+        } else if (s.filter) {
+          filter = s.filter;
+          render();
+        } else if (s.open) {
+          cur = docs.find((d) => d.id == s.open);
+          opener = s.open;
+          page = 1;
+          detail();
+          $("#dlg").showModal();
+        } else if (s.act && (!ALLOW[s.act] || ALLOW[s.act] == role))
+          ACT[s.act](b);
+      });
+      $("#q").addEventListener("input", render);
+      $("#dlg").addEventListener("close", () => {
+        $("#dlg").innerHTML = "";
+        $(`[data-open="${opener}"]`)?.focus();
+      });
+      $("#dlg").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (role != "legal") return;
+        const f = e.target.querySelector("[type=file]").files[0],
+          area = e.target.querySelector("textarea"),
+          note = area.value.trim();
+        if (!f || !/\.pdf$/i.test(f.name))
+          return toast("Selecciona un archivo PDF.");
+        if (!note) {
+          area.value = "";
+          return area.reportValidity();
+        }
+        const date = new Date().toLocaleDateString("es-MX", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        });
+        cur.versions.unshift({
+          who: "Ana Colín",
+          date,
+          note,
+          name: f.name,
+          file: URL.createObjectURL(f),
+        });
+        cur.stage = "ux";
+        render();
+        $("#dlg").close();
+        toast(
+          "Documento enviado al área UX. Modo demo: no se guarda de forma permanente.",
+        );
+      });
+      for (const ev of ["dragover", "dragleave", "drop"])
+        document.addEventListener(ev, (e) => {
+          if (ev != "dragleave") e.preventDefault();
+          const z = e.target.closest?.(".drop");
+          if (!z) return;
+          z.classList.toggle("over", ev == "dragover");
+          if (ev == "drop")
+            z.querySelector("input").files = e.dataTransfer.files;
+        });
+      render();
+    </script>
   </body>
 </html>
